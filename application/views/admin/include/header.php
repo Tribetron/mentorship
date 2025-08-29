@@ -51,8 +51,8 @@
 
   <link rel="stylesheet" href="<?php echo base_url() ?>assets/admin/css/bootstrap-colorpicker.min.css">
 
-  <!-- lightbox -->
-  <link rel="stylesheet" href="<?php echo base_url() ?>assets/admin/lightbox/src/css/lightbox.css">
+  <!-- lightbox (use built dist assets) -->
+  <link rel="stylesheet" href="<?php echo base_url() ?>assets/admin/lightbox/dist/css/lightbox.min.css">
 
   <!-- fullcalendar -->
   <link rel="stylesheet" href="<?php echo base_url() ?>assets/admin/css/fullcalendar-main.min.css">

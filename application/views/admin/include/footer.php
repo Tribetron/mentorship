@@ -68,8 +68,8 @@
   <script src="<?php echo base_url() ?>assets/admin/js/jquery-ui.min.js"></script>
 <?php endif ?>
 
-<!-- lightbox js -->
-<script src="<?php echo base_url() ?>assets/admin/lightbox/src/js/lightbox.js"></script>
+<!-- lightbox js (use built dist assets) -->
+<script src="<?php echo base_url() ?>assets/admin/lightbox/dist/js/lightbox-plus-jquery.min.js"></script>
 
 
 <!-- calendar js -->
