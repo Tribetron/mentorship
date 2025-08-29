@@ -1616,16 +1616,19 @@ class Admin_model extends CI_Model {
         $this->db->join('package k', 'k.id = p.package_id', 'LEFT');
         $this->db->join('business b', 'b.user_id = u.id', 'LEFT');
         
-        if (isset($_GET['sort']) && $_GET['sort'] != 'all') {
-            $this->db->where('p.status', $_GET['sort']);
+        $sort = $this->input->get('sort', TRUE);
+        if (!empty($sort) && $sort !== 'all') {
+            $this->db->where('p.status', $sort);
         }
 
-        if (isset($_GET['package']) && $_GET['package'] != 'all') {
-            $this->db->where('p.package_id', $_GET['package']);
+        $package = $this->input->get('package', TRUE);
+        if (!empty($package) && $package !== 'all') {
+            $this->db->where('p.package_id', $package);
         }
 
-        if (isset($_GET['search']) && $_GET['search'] != '') {
-            $this->db->like('u.name', $_GET['search']);
+        $search = $this->input->get('search', TRUE);
+        if (!empty($search)) {
+            $this->db->like('u.name', $search);
         }
 
         $this->db->where('u.role', 'mentee');
@@ -1681,8 +1684,8 @@ class Admin_model extends CI_Model {
                 $destination_thumb  = "./uploads/thumbnail/" ;
                 $destination_medium = "./uploads/medium/" ;
                 $main_img = $data['file_name'];
-                // Permission Configuration
-                chmod($source, 0777) ;
+                // Restrictive permission after upload
+                @chmod($source, 0640) ;
 
                 /* Resizing Processing */
                 // Configuration Of Image Manipulation :: Static
@@ -1773,8 +1776,8 @@ class Admin_model extends CI_Model {
                 $destination_medium = "./uploads/medium/" ;
                 $destination_big    = "./uploads/big/" ;
 
-                // Permission Configuration
-                chmod($source, 0777) ;
+                // Restrictive permission after upload
+                @chmod($source, 0640) ;
 
                 /* Resizing Processing */
                 // Configuration Of Image Manipulation :: Static
