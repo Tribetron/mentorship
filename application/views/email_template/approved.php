@@ -261,7 +261,7 @@
       }
 
       /* -------------------------------------
-          RESPONSIVE AND MOBILE FRIENDLY STYLES
+          RESPONSIVE and MOBILE FRIENDLY STYLES
       ------------------------------------- */
       @media only screen and (max-width: 620px) {
         table.body h1 {

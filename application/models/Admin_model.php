@@ -491,7 +491,7 @@ class Admin_model extends CI_Model {
         }
 
         if(!empty($_GET['search']) && $_GET['search'] == 'upcoming'){
-            $this->db->where('b.date < DATE_ADD(now(), INTERVAL 7 DAY) AND b.date > NOW()');
+            $this->db->where('b.date < DATE_ADD(now(), INTERVAL 7 DAY) and b.date > NOW()');
         }
 
         if(!empty($_GET['session']) && $_GET['session'] != 'all'){
@@ -574,7 +574,7 @@ class Admin_model extends CI_Model {
         }
 
         if($status == 'upcoming'){
-            $this->db->where('b.date < DATE_ADD(now(), INTERVAL 7 DAY) AND b.date > NOW()');
+            $this->db->where('b.date < DATE_ADD(now(), INTERVAL 7 DAY) and b.date > NOW()');
         }
         if($status != 'recurring' && $status != 'upcoming'){
             $this->db->where('s.type', 1);
@@ -1223,7 +1223,7 @@ class Admin_model extends CI_Model {
             $this->db->where('s.user_id', $this->session->userdata('id'));
         }else{
             $this->db->where('s.mentee_id', $this->session->userdata('id'));
-            $this->db->where('s.date < DATE_ADD(now(), INTERVAL 7 DAY) AND s.date > NOW()');
+            $this->db->where('s.date < DATE_ADD(now(), INTERVAL 7 DAY) and s.date > NOW()');
         }
         
         $this->db->order_by('s.id','DESC');
@@ -2776,7 +2776,7 @@ class Admin_model extends CI_Model {
 
 
             sq.mgs_time = n.mgs_time 
-            AND 
+            and 
             CASE
             WHEN n.mgs_from = '$user_id' 
             THEN n.mgs_to = sq.profile_id 

@@ -20,10 +20,10 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * FITNESS FOR A PARTICULAR PURPOSE and NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS or COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES or OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT or OTHERWISE, ARISING FROM,
+ * OUT OF or IN CONNECTION WITH THE SOFTWARE or THE USE or OTHER DEALINGS IN
  * THE SOFTWARE.
  *
  * @package	CodeIgniter
@@ -35,7 +35,7 @@
  * @since	Version 1.0.0
  * @filesource
  */
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * File Uploading Class
@@ -291,7 +291,7 @@ class CI_Upload {
 	 */
 	public function __construct($config = array())
 	{
-		empty($config) OR $this->initialize($config, FALSE);
+		empty($config) or $this->initialize($config, FALSE);
 
 		$this->_mimes =& get_mimes();
 		$this->_CI =& get_instance();
@@ -385,7 +385,7 @@ class CI_Upload {
 			for ($i = 0; $i < $c; $i++)
 			{
 				// We can't track numeric iterations, only full field names are accepted
-				if (($field = trim($matches[0][$i], '[]')) === '' OR ! isset($_file[$field]))
+				if (($field = trim($matches[0][$i], '[]')) === '' or ! isset($_file[$field]))
 				{
 					$_file = NULL;
 					break;
@@ -656,7 +656,7 @@ class CI_Upload {
 			$filename = md5(uniqid(mt_rand())).$this->file_ext;
 		}
 
-		if ($this->overwrite === TRUE OR ! file_exists($path.$filename))
+		if ($this->overwrite === TRUE or ! file_exists($path.$filename))
 		{
 			return $filename;
 		}
@@ -792,7 +792,7 @@ class CI_Upload {
 	 */
 	public function set_allowed_types($types)
 	{
-		$this->allowed_types = (is_array($types) OR $types === '*')
+		$this->allowed_types = (is_array($types) or $types === '*')
 			? $types
 			: explode('|', $types);
 		return $this;
@@ -887,7 +887,7 @@ class CI_Upload {
 			return TRUE;
 		}
 
-		if (empty($this->allowed_types) OR ! is_array($this->allowed_types))
+		if (empty($this->allowed_types) or ! is_array($this->allowed_types))
 		{
 			$this->set_error('upload_no_file_types', 'debug');
 			return FALSE;
@@ -930,7 +930,7 @@ class CI_Upload {
 	 */
 	public function is_allowed_filesize()
 	{
-		return ($this->max_size === 0 OR $this->max_size > $this->file_size);
+		return ($this->max_size === 0 or $this->max_size > $this->file_size);
 	}
 
 	// --------------------------------------------------------------------
@@ -1150,7 +1150,7 @@ class CI_Upload {
 	{
 		$this->_CI->lang->load('upload');
 
-		is_array($msg) OR $msg = array($msg);
+		is_array($msg) or $msg = array($msg);
 		foreach ($msg as $val)
 		{
 			$msg = ($this->_CI->lang->line($val) === FALSE) ? $val : $this->_CI->lang->line($val);
@@ -1190,7 +1190,7 @@ class CI_Upload {
 	 */
 	protected function _prep_filename($filename)
 	{
-		if ($this->mod_mime_fix === FALSE OR $this->allowed_types === '*' OR ($ext_pos = strrpos($filename, '.')) === FALSE)
+		if ($this->mod_mime_fix === FALSE or $this->allowed_types === '*' or ($ext_pos = strrpos($filename, '.')) === FALSE)
 		{
 			return $filename;
 		}

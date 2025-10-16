@@ -1,5 +1,5 @@
 <?php
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
   class Zoom {
     private $endPoint = "https://api.zoom.us/v2/users/me/meetings";

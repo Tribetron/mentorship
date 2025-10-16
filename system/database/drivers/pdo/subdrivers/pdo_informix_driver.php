@@ -20,10 +20,10 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * FITNESS FOR A PARTICULAR PURPOSE and NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS or COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES or OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT or OTHERWISE, ARISING FROM,
+ * OUT OF or IN CONNECTION WITH THE SOFTWARE or THE USE or OTHER DEALINGS IN
  * THE SOFTWARE.
  *
  * @package	CodeIgniter
@@ -35,7 +35,7 @@
  * @since	Version 3.0.0
  * @filesource
  */
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * PDO Informix Database Adapter Class
@@ -119,8 +119,8 @@ class CI_DB_pdo_informix_driver extends CI_DB_pdo_driver {
 				$this->dsn .= '; service='.$this->port;
 			}
 
-			empty($this->database) OR $this->dsn .= '; database='.$this->database;
-			empty($this->server) OR $this->dsn .= '; server='.$this->server;
+			empty($this->database) or $this->dsn .= '; database='.$this->database;
+			empty($this->server) or $this->dsn .= '; server='.$this->server;
 
 			$this->dsn .= '; protocol='.(isset($this->protocol) ? $this->protocol : 'onsoctcp')
 				.'; EnableScrollableCursors=1';
@@ -140,11 +140,11 @@ class CI_DB_pdo_informix_driver extends CI_DB_pdo_driver {
 	protected function _list_tables($prefix_limit = FALSE)
 	{
 		$sql = 'SELECT "tabname" FROM "systables"
-			WHERE "tabid" > 99 AND "tabtype" = \'T\' AND LOWER("owner") = '.$this->escape(strtolower($this->username));
+			WHERE "tabid" > 99 and "tabtype" = \'T\' and LOWER("owner") = '.$this->escape(strtolower($this->username));
 
 		if ($prefix_limit === TRUE && $this->dbprefix !== '')
 		{
-			$sql .= ' AND "tabname" LIKE \''.$this->escape_like_str($this->dbprefix)."%' "
+			$sql .= ' and "tabname" LIKE \''.$this->escape_like_str($this->dbprefix)."%' "
 				.sprintf($this->_like_escape_str, $this->_like_escape_chr);
 		}
 
@@ -174,9 +174,9 @@ class CI_DB_pdo_informix_driver extends CI_DB_pdo_driver {
 
 		return 'SELECT "colname" FROM "systables", "syscolumns"
 			WHERE "systables"."tabid" = "syscolumns"."tabid"
-				AND "systables"."tabtype" = \'T\'
-				AND LOWER("systables"."owner") = '.$this->escape(strtolower($owner)).'
-				AND LOWER("systables"."tabname") = '.$this->escape(strtolower($table));
+				and "systables"."tabtype" = \'T\'
+				and LOWER("systables"."owner") = '.$this->escape(strtolower($owner)).'
+				and LOWER("systables"."tabname") = '.$this->escape(strtolower($table));
 	}
 
 	// --------------------------------------------------------------------
@@ -226,11 +226,11 @@ class CI_DB_pdo_informix_driver extends CI_DB_pdo_driver {
 				END AS "default"
 			FROM "syscolumns", "systables", "sysdefaults"
 			WHERE "syscolumns"."tabid" = "systables"."tabid"
-				AND "systables"."tabid" = "sysdefaults"."tabid"
-				AND "syscolumns"."colno" = "sysdefaults"."colno"
-				AND "systables"."tabtype" = \'T\'
-				AND LOWER("systables"."owner") = '.$this->escape(strtolower($this->username)).'
-				AND LOWER("systables"."tabname") = '.$this->escape(strtolower($table)).'
+				and "systables"."tabid" = "sysdefaults"."tabid"
+				and "syscolumns"."colno" = "sysdefaults"."colno"
+				and "systables"."tabtype" = \'T\'
+				and LOWER("systables"."owner") = '.$this->escape(strtolower($this->username)).'
+				and LOWER("systables"."tabname") = '.$this->escape(strtolower($table)).'
 			ORDER BY "syscolumns"."colno"';
 
 		return (($query = $this->query($sql)) !== FALSE)

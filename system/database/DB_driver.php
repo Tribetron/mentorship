@@ -20,10 +20,10 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * FITNESS FOR A PARTICULAR PURPOSE and NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS or COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES or OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT or OTHERWISE, ARISING FROM,
+ * OUT OF or IN CONNECTION WITH THE SOFTWARE or THE USE or OTHER DEALINGS IN
  * THE SOFTWARE.
  *
  * @package	CodeIgniter
@@ -35,7 +35,7 @@
  * @since	Version 1.0.0
  * @filesource
  */
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * Database Driver Class
@@ -857,7 +857,7 @@ abstract class CI_DB_driver {
 		}
 
 		// The query() function will set this flag to FALSE in the event that a query failed
-		if ($this->_trans_status === FALSE OR $this->_trans_failure === TRUE)
+		if ($this->_trans_status === FALSE or $this->_trans_failure === TRUE)
 		{
 			$this->trans_rollback();
 
@@ -933,12 +933,12 @@ abstract class CI_DB_driver {
 	 */
 	public function trans_commit()
 	{
-		if ( ! $this->trans_enabled OR $this->_trans_depth === 0)
+		if ( ! $this->trans_enabled or $this->_trans_depth === 0)
 		{
 			return FALSE;
 		}
 		// When transactions are nested we only begin/commit/rollback the outermost ones
-		elseif ($this->_trans_depth > 1 OR $this->_trans_commit())
+		elseif ($this->_trans_depth > 1 or $this->_trans_commit())
 		{
 			$this->_trans_depth--;
 			return TRUE;
@@ -956,12 +956,12 @@ abstract class CI_DB_driver {
 	 */
 	public function trans_rollback()
 	{
-		if ( ! $this->trans_enabled OR $this->_trans_depth === 0)
+		if ( ! $this->trans_enabled or $this->_trans_depth === 0)
 		{
 			return FALSE;
 		}
 		// When transactions are nested we only begin/commit/rollback the outermost ones
-		elseif ($this->_trans_depth > 1 OR $this->_trans_rollback())
+		elseif ($this->_trans_depth > 1 or $this->_trans_rollback())
 		{
 			$this->_trans_depth--;
 			return TRUE;
@@ -981,7 +981,7 @@ abstract class CI_DB_driver {
 	 */
 	public function compile_binds($sql, $binds)
 	{
-		if (empty($this->bind_marker) OR strpos($sql, $this->bind_marker) === FALSE)
+		if (empty($this->bind_marker) or strpos($sql, $this->bind_marker) === FALSE)
 		{
 			return $sql;
 		}
@@ -1103,7 +1103,7 @@ abstract class CI_DB_driver {
 			$str = array_map(array(&$this, 'escape'), $str);
 			return $str;
 		}
-		elseif (is_string($str) OR (is_object($str) && method_exists($str, '__toString')))
+		elseif (is_string($str) or (is_object($str) && method_exists($str, '__toString')))
 		{
 			return "'".$this->escape_str($str)."'";
 		}
@@ -1382,7 +1382,7 @@ abstract class CI_DB_driver {
 	 */
 	public function escape_identifiers($item)
 	{
-		if ($this->_escape_char === '' OR empty($item) OR in_array($item, $this->_reserved_identifiers))
+		if ($this->_escape_char === '' or empty($item) or in_array($item, $this->_reserved_identifiers))
 		{
 			return $item;
 		}
@@ -1396,7 +1396,7 @@ abstract class CI_DB_driver {
 			return $item;
 		}
 		// Avoid breaking functions and literal values inside queries
-		elseif (ctype_digit($item) OR $item[0] === "'" OR ($this->_escape_char !== '"' && $item[0] === '"') OR strpos($item, '(') !== FALSE)
+		elseif (ctype_digit($item) or $item[0] === "'" or ($this->_escape_char !== '"' && $item[0] === '"') or strpos($item, '(') !== FALSE)
 		{
 			return $item;
 		}
@@ -1563,7 +1563,7 @@ abstract class CI_DB_driver {
 				'\s+IS NOT NULL',                // IS NOT NULL
 				'\s+EXISTS\s*\(.*\)',        // EXISTS(sql)
 				'\s+NOT EXISTS\s*\(.*\)',    // NOT EXISTS(sql)
-				'\s+BETWEEN\s+',                 // BETWEEN value AND value
+				'\s+BETWEEN\s+',                 // BETWEEN value and value
 				'\s+IN\s*\(.*\)',            // IN(list)
 				'\s+NOT IN\s*\(.*\)',        // NOT IN (list)
 				'\s+LIKE\s+\S.*('.$_les.')?',    // LIKE 'expr'[ ESCAPE '%s']
@@ -1932,7 +1932,7 @@ abstract class CI_DB_driver {
 				// We only add the table prefix if it does not already exist
 				else
 				{
-					preg_match('#^'.$ec.preg_quote($this->dbprefix).'#', $parts[$i]) OR $parts[$i] = $this->dbprefix.$parts[$i];
+					preg_match('#^'.$ec.preg_quote($this->dbprefix).'#', $parts[$i]) or $parts[$i] = $this->dbprefix.$parts[$i];
 				}
 
 				// Put the parts back together

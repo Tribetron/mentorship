@@ -20,10 +20,10 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * FITNESS FOR A PARTICULAR PURPOSE and NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS or COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES or OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT or OTHERWISE, ARISING FROM,
+ * OUT OF or IN CONNECTION WITH THE SOFTWARE or THE USE or OTHER DEALINGS IN
  * THE SOFTWARE.
  *
  * @package	CodeIgniter
@@ -35,7 +35,7 @@
  * @since	Version 1.0.0
  * @filesource
  */
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * Query Builder Class
@@ -289,7 +289,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 		}
 
 		// If the escape value was not set, we will base it on the global setting
-		is_bool($escape) OR $escape = $this->_protect_identifiers;
+		is_bool($escape) or $escape = $this->_protect_identifiers;
 
 		foreach ($select as $val)
 		{
@@ -393,7 +393,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	protected function _max_min_avg_sum($select = '', $alias = '', $type = 'MAX')
 	{
-		if ( ! is_string($select) OR $select === '')
+		if ( ! is_string($select) or $select === '')
 		{
 			$this->display_error('db_invalid_query');
 		}
@@ -543,7 +543,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 		// in the protect_identifiers to know whether to add a table prefix
 		$this->_track_aliases($table);
 
-		is_bool($escape) OR $escape = $this->_protect_identifiers;
+		is_bool($escape) or $escape = $this->_protect_identifiers;
 
 		if ( ! $this->_has_operator($cond))
 		{
@@ -611,7 +611,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 * WHERE
 	 *
 	 * Generates the WHERE portion of the query.
-	 * Separates multiple calls with 'AND'.
+	 * Separates multiple calls with 'and'.
 	 *
 	 * @param	mixed
 	 * @param	mixed
@@ -620,16 +620,16 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function where($key, $value = NULL, $escape = NULL)
 	{
-		return $this->_wh('qb_where', $key, $value, 'AND ', $escape);
+		return $this->_wh('qb_where', $key, $value, 'and ', $escape);
 	}
 
 	// --------------------------------------------------------------------
 
 	/**
-	 * OR WHERE
+	 * or WHERE
 	 *
 	 * Generates the WHERE portion of the query.
-	 * Separates multiple calls with 'OR'.
+	 * Separates multiple calls with 'or'.
 	 *
 	 * @param	mixed
 	 * @param	mixed
@@ -638,7 +638,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function or_where($key, $value = NULL, $escape = NULL)
 	{
-		return $this->_wh('qb_where', $key, $value, 'OR ', $escape);
+		return $this->_wh('qb_where', $key, $value, 'or ', $escape);
 	}
 
 	// --------------------------------------------------------------------
@@ -658,7 +658,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 * @param	bool	$escape
 	 * @return	CI_DB_query_builder
 	 */
-	protected function _wh($qb_key, $key, $value = NULL, $type = 'AND ', $escape = NULL)
+	protected function _wh($qb_key, $key, $value = NULL, $type = 'and ', $escape = NULL)
 	{
 		$qb_cache_key = ($qb_key === 'qb_having') ? 'qb_cache_having' : 'qb_cache_where';
 
@@ -668,7 +668,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 		}
 
 		// If the escape value was not set will base it on the global setting
-		is_bool($escape) OR $escape = $this->_protect_identifiers;
+		is_bool($escape) or $escape = $this->_protect_identifiers;
 
 		foreach ($key as $k => $v)
 		{
@@ -717,7 +717,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 * WHERE IN
 	 *
 	 * Generates a WHERE field IN('item', 'item') SQL query,
-	 * joined with 'AND' if appropriate.
+	 * joined with 'and' if appropriate.
 	 *
 	 * @param	string	$key	The field to search
 	 * @param	array	$values	The values searched on
@@ -726,16 +726,16 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function where_in($key = NULL, $values = NULL, $escape = NULL)
 	{
-		return $this->_where_in($key, $values, FALSE, 'AND ', $escape);
+		return $this->_where_in($key, $values, FALSE, 'and ', $escape);
 	}
 
 	// --------------------------------------------------------------------
 
 	/**
-	 * OR WHERE IN
+	 * or WHERE IN
 	 *
 	 * Generates a WHERE field IN('item', 'item') SQL query,
-	 * joined with 'OR' if appropriate.
+	 * joined with 'or' if appropriate.
 	 *
 	 * @param	string	$key	The field to search
 	 * @param	array	$values	The values searched on
@@ -744,7 +744,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function or_where_in($key = NULL, $values = NULL, $escape = NULL)
 	{
-		return $this->_where_in($key, $values, FALSE, 'OR ', $escape);
+		return $this->_where_in($key, $values, FALSE, 'or ', $escape);
 	}
 
 	// --------------------------------------------------------------------
@@ -753,7 +753,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 * WHERE NOT IN
 	 *
 	 * Generates a WHERE field NOT IN('item', 'item') SQL query,
-	 * joined with 'AND' if appropriate.
+	 * joined with 'and' if appropriate.
 	 *
 	 * @param	string	$key	The field to search
 	 * @param	array	$values	The values searched on
@@ -762,16 +762,16 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function where_not_in($key = NULL, $values = NULL, $escape = NULL)
 	{
-		return $this->_where_in($key, $values, TRUE, 'AND ', $escape);
+		return $this->_where_in($key, $values, TRUE, 'and ', $escape);
 	}
 
 	// --------------------------------------------------------------------
 
 	/**
-	 * OR WHERE NOT IN
+	 * or WHERE NOT IN
 	 *
 	 * Generates a WHERE field NOT IN('item', 'item') SQL query,
-	 * joined with 'OR' if appropriate.
+	 * joined with 'or' if appropriate.
 	 *
 	 * @param	string	$key	The field to search
 	 * @param	array	$values	The values searched on
@@ -780,7 +780,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function or_where_not_in($key = NULL, $values = NULL, $escape = NULL)
 	{
-		return $this->_where_in($key, $values, TRUE, 'OR ', $escape);
+		return $this->_where_in($key, $values, TRUE, 'or ', $escape);
 	}
 
 	// --------------------------------------------------------------------
@@ -800,9 +800,9 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 * @param	bool	$escape
 	 * @return	CI_DB_query_builder
 	 */
-	protected function _where_in($key = NULL, $values = NULL, $not = FALSE, $type = 'AND ', $escape = NULL)
+	protected function _where_in($key = NULL, $values = NULL, $not = FALSE, $type = 'and ', $escape = NULL)
 	{
-		if ($key === NULL OR $values === NULL)
+		if ($key === NULL or $values === NULL)
 		{
 			return $this;
 		}
@@ -812,7 +812,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 			$values = array($values);
 		}
 
-		is_bool($escape) OR $escape = $this->_protect_identifiers;
+		is_bool($escape) or $escape = $this->_protect_identifiers;
 
 		$not = ($not) ? ' NOT' : '';
 
@@ -855,7 +855,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 * LIKE
 	 *
 	 * Generates a %LIKE% portion of the query.
-	 * Separates multiple calls with 'AND'.
+	 * Separates multiple calls with 'and'.
 	 *
 	 * @param	mixed	$field
 	 * @param	string	$match
@@ -865,7 +865,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function like($field, $match = '', $side = 'both', $escape = NULL)
 	{
-		return $this->_like($field, $match, 'AND ', $side, '', $escape);
+		return $this->_like($field, $match, 'and ', $side, '', $escape);
 	}
 
 	// --------------------------------------------------------------------
@@ -874,7 +874,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 * NOT LIKE
 	 *
 	 * Generates a NOT LIKE portion of the query.
-	 * Separates multiple calls with 'AND'.
+	 * Separates multiple calls with 'and'.
 	 *
 	 * @param	mixed	$field
 	 * @param	string	$match
@@ -884,16 +884,16 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function not_like($field, $match = '', $side = 'both', $escape = NULL)
 	{
-		return $this->_like($field, $match, 'AND ', $side, 'NOT', $escape);
+		return $this->_like($field, $match, 'and ', $side, 'NOT', $escape);
 	}
 
 	// --------------------------------------------------------------------
 
 	/**
-	 * OR LIKE
+	 * or LIKE
 	 *
 	 * Generates a %LIKE% portion of the query.
-	 * Separates multiple calls with 'OR'.
+	 * Separates multiple calls with 'or'.
 	 *
 	 * @param	mixed	$field
 	 * @param	string	$match
@@ -903,16 +903,16 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function or_like($field, $match = '', $side = 'both', $escape = NULL)
 	{
-		return $this->_like($field, $match, 'OR ', $side, '', $escape);
+		return $this->_like($field, $match, 'or ', $side, '', $escape);
 	}
 
 	// --------------------------------------------------------------------
 
 	/**
-	 * OR NOT LIKE
+	 * or NOT LIKE
 	 *
 	 * Generates a NOT LIKE portion of the query.
-	 * Separates multiple calls with 'OR'.
+	 * Separates multiple calls with 'or'.
 	 *
 	 * @param	mixed	$field
 	 * @param	string	$match
@@ -922,7 +922,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function or_not_like($field, $match = '', $side = 'both', $escape = NULL)
 	{
-		return $this->_like($field, $match, 'OR ', $side, 'NOT', $escape);
+		return $this->_like($field, $match, 'or ', $side, 'NOT', $escape);
 	}
 
 	// --------------------------------------------------------------------
@@ -943,14 +943,14 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 * @param	bool	$escape
 	 * @return	CI_DB_query_builder
 	 */
-	protected function _like($field, $match = '', $type = 'AND ', $side = 'both', $not = '', $escape = NULL)
+	protected function _like($field, $match = '', $type = 'and ', $side = 'both', $not = '', $escape = NULL)
 	{
 		if ( ! is_array($field))
 		{
 			$field = array($field => $match);
 		}
 
-		is_bool($escape) OR $escape = $this->_protect_identifiers;
+		is_bool($escape) or $escape = $this->_protect_identifiers;
 		// lowercase $side in case somebody writes e.g. 'BEFORE' instead of 'before' (doh)
 		$side = strtolower($side);
 
@@ -1008,7 +1008,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 * @param	string	$type	(Internal use only)
 	 * @return	CI_DB_query_builder
 	 */
-	public function group_start($not = '', $type = 'AND ')
+	public function group_start($not = '', $type = 'and ')
 	{
 		$type = $this->_group_get_type($type);
 
@@ -1038,7 +1038,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function or_group_start()
 	{
-		return $this->group_start('', 'OR ');
+		return $this->group_start('', 'or ');
 	}
 
 	// --------------------------------------------------------------------
@@ -1050,19 +1050,19 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function not_group_start()
 	{
-		return $this->group_start('NOT ', 'AND ');
+		return $this->group_start('NOT ', 'and ');
 	}
 
 	// --------------------------------------------------------------------
 
 	/**
-	 * Starts a query group, but OR NOTs the group
+	 * Starts a query group, but or NOTs the group
 	 *
 	 * @return	CI_DB_query_builder
 	 */
 	public function or_not_group_start()
 	{
-		return $this->group_start('NOT ', 'OR ');
+		return $this->group_start('NOT ', 'or ');
 	}
 
 	// --------------------------------------------------------------------
@@ -1125,7 +1125,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function group_by($by, $escape = NULL)
 	{
-		is_bool($escape) OR $escape = $this->_protect_identifiers;
+		is_bool($escape) or $escape = $this->_protect_identifiers;
 
 		if (is_string($by))
 		{
@@ -1159,7 +1159,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	/**
 	 * HAVING
 	 *
-	 * Separates multiple calls with 'AND'.
+	 * Separates multiple calls with 'and'.
 	 *
 	 * @param	string	$key
 	 * @param	string	$value
@@ -1168,15 +1168,15 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function having($key, $value = NULL, $escape = NULL)
 	{
-		return $this->_wh('qb_having', $key, $value, 'AND ', $escape);
+		return $this->_wh('qb_having', $key, $value, 'and ', $escape);
 	}
 
 	// --------------------------------------------------------------------
 
 	/**
-	 * OR HAVING
+	 * or HAVING
 	 *
-	 * Separates multiple calls with 'OR'.
+	 * Separates multiple calls with 'or'.
 	 *
 	 * @param	string	$key
 	 * @param	string	$value
@@ -1185,7 +1185,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function or_having($key, $value = NULL, $escape = NULL)
 	{
-		return $this->_wh('qb_having', $key, $value, 'OR ', $escape);
+		return $this->_wh('qb_having', $key, $value, 'or ', $escape);
 	}
 
 	// --------------------------------------------------------------------
@@ -1220,7 +1220,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 			$direction = in_array($direction, array('ASC', 'DESC'), TRUE) ? ' '.$direction : '';
 		}
 
-		is_bool($escape) OR $escape = $this->_protect_identifiers;
+		is_bool($escape) or $escape = $this->_protect_identifiers;
 
 		if ($escape === FALSE)
 		{
@@ -1258,8 +1258,8 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function limit($value, $offset = 0)
 	{
-		is_null($value) OR $this->qb_limit = (int) $value;
-		empty($offset) OR $this->qb_offset = (int) $offset;
+		is_null($value) or $this->qb_limit = (int) $value;
+		empty($offset) or $this->qb_offset = (int) $offset;
 
 		return $this;
 	}
@@ -1274,7 +1274,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	 */
 	public function offset($offset)
 	{
-		empty($offset) OR $this->qb_offset = (int) $offset;
+		empty($offset) or $this->qb_offset = (int) $offset;
 		return $this;
 	}
 
@@ -1314,7 +1314,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 			$key = array($key => $value);
 		}
 
-		is_bool($escape) OR $escape = $this->_protect_identifiers;
+		is_bool($escape) or $escape = $this->_protect_identifiers;
 
 		foreach ($key as $k => $v)
 		{
@@ -1412,7 +1412,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 		$qb_cache_orderby = $this->qb_cache_orderby;
 		$this->qb_orderby = $this->qb_cache_orderby = array();
 
-		$result = ($this->qb_distinct === TRUE OR ! empty($this->qb_groupby) OR ! empty($this->qb_cache_groupby) OR $this->qb_limit OR $this->qb_offset)
+		$result = ($this->qb_distinct === TRUE or ! empty($this->qb_groupby) or ! empty($this->qb_cache_groupby) or $this->qb_limit or $this->qb_offset)
 			? $this->query($this->_count_string.$this->protect_identifiers('numrows')."\nFROM (\n".$this->_compile_select()."\n) CI_count_all_results")
 			: $this->query($this->_compile_select($this->_count_string.$this->protect_identifiers('numrows')));
 
@@ -1561,7 +1561,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 			$key = array($key => $value);
 		}
 
-		is_bool($escape) OR $escape = $this->_protect_identifiers;
+		is_bool($escape) or $escape = $this->_protect_identifiers;
 
 		$keys = array_keys($this->_object_to_array(reset($key)));
 		sort($keys);
@@ -1569,7 +1569,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 		foreach ($key as $row)
 		{
 			$row = $this->_object_to_array($row);
-			if (count(array_diff($keys, array_keys($row))) > 0 OR count(array_diff(array_keys($row), $keys)) > 0)
+			if (count(array_diff($keys, array_keys($row))) > 0 or count(array_diff(array_keys($row), $keys)) > 0)
 			{
 				// batch function above returns an error on an empty array
 				$this->qb_set[] = array();
@@ -2004,7 +2004,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 			// @todo error
 		}
 
-		is_bool($escape) OR $escape = $this->_protect_identifiers;
+		is_bool($escape) or $escape = $this->_protect_identifiers;
 
 		foreach ($key as $k => $v)
 		{
@@ -2365,7 +2365,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 			.$this->_compile_order_by(); // ORDER BY
 
 		// LIMIT
-		if ($this->qb_limit !== FALSE OR $this->qb_offset)
+		if ($this->qb_limit !== FALSE or $this->qb_offset)
 		{
 			return $this->_limit($sql."\n");
 		}
@@ -2406,7 +2406,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 
 				// Split multiple conditions
 				$conditions = preg_split(
-					'/((?:^|\s+)AND\s+|(?:^|\s+)OR\s+)/i',
+					'/((?:^|\s+)and\s+|(?:^|\s+)or\s+)/i',
 					$this->{$qb_key}[$i]['condition'],
 					-1,
 					PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY
@@ -2415,7 +2415,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 				for ($ci = 0, $cc = count($conditions); $ci < $cc; $ci++)
 				{
 					if (($op = $this->_get_operator($conditions[$ci])) === FALSE
-						OR ! preg_match('/^(\(?)(.*)('.preg_quote($op, '/').')\s*(.*(?<!\)))?(\)?)$/i', $conditions[$ci], $matches))
+						or ! preg_match('/^(\(?)(.*)('.preg_quote($op, '/').')\s*(.*(?<!\)))?(\)?)$/i', $conditions[$ci], $matches))
 					{
 						continue;
 					}
@@ -2431,7 +2431,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 
 					if ( ! empty($matches[4]))
 					{
-						$this->_is_literal($matches[4]) OR $matches[4] = $this->protect_identifiers(trim($matches[4]));
+						$this->_is_literal($matches[4]) or $matches[4] = $this->protect_identifiers(trim($matches[4]));
 						$matches[4] = ' '.$matches[4];
 					}
 
@@ -2474,7 +2474,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 					continue;
 				}
 
-				$this->qb_groupby[$i] = ($this->qb_groupby[$i]['escape'] === FALSE OR $this->_is_literal($this->qb_groupby[$i]['field']))
+				$this->qb_groupby[$i] = ($this->qb_groupby[$i]['escape'] === FALSE or $this->_is_literal($this->qb_groupby[$i]['field']))
 					? $this->qb_groupby[$i]['field']
 					: $this->protect_identifiers($this->qb_groupby[$i]['field']);
 			}
@@ -2709,7 +2709,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	{
 		$str = trim($str);
 
-		if (empty($str) OR ctype_digit($str) OR (string) (float) $str === $str OR in_array(strtoupper($str), array('TRUE', 'FALSE'), TRUE))
+		if (empty($str) or ctype_digit($str) or (string) (float) $str === $str or in_array(strtoupper($str), array('TRUE', 'FALSE'), TRUE))
 		{
 			return TRUE;
 		}
