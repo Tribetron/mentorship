@@ -20,10 +20,10 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * FITNESS FOR A PARTICULAR PURPOSE and NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS or COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES or OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT or OTHERWISE, ARISING FROM,
+ * OUT OF or IN CONNECTION WITH THE SOFTWARE or THE USE or OTHER DEALINGS IN
  * THE SOFTWARE.
  *
  * @package	CodeIgniter
@@ -35,7 +35,7 @@
  * @since	Version 1.0.0
  * @filesource
  */
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * Pagination Class
@@ -341,7 +341,7 @@ class CI_Pagination {
 
 		// _parse_attributes(), called by initialize(), needs to run at least once
 		// in order to enable "rel" attributes, and this triggers it.
-		isset($params['attributes']) OR $params['attributes'] = array();
+		isset($params['attributes']) or $params['attributes'] = array();
 
 		$this->initialize($params);
 		log_message('info', 'Pagination Class Initialized');
@@ -367,7 +367,7 @@ class CI_Pagination {
 		// Should be removed in CI 3.1+
 		if (isset($params['anchor_class']))
 		{
-			empty($params['anchor_class']) OR $attributes['class'] = $params['anchor_class'];
+			empty($params['anchor_class']) or $attributes['class'] = $params['anchor_class'];
 			unset($params['anchor_class']);
 		}
 
@@ -403,7 +403,7 @@ class CI_Pagination {
 	{
 		// If our item count or per-page total is zero there is no need to continue.
 		// Note: DO NOT change the operator to === here!
-		if ($this->total_rows == 0 OR $this->per_page == 0)
+		if ($this->total_rows == 0 or $this->per_page == 0)
 		{
 			return '';
 		}
@@ -511,7 +511,7 @@ class CI_Pagination {
 			$this->cur_page = $this->CI->uri->segment($this->uri_segment);
 
 			// Remove any specified prefix/suffix from the segment.
-			if ($this->prefix !== '' OR $this->suffix !== '')
+			if ($this->prefix !== '' or $this->suffix !== '')
 			{
 				$this->cur_page = str_replace(array($this->prefix, $this->suffix), '', $this->cur_page);
 			}
@@ -522,7 +522,7 @@ class CI_Pagination {
 		}
 
 		// If something isn't quite right, back to the default base page.
-		if ( ! ctype_digit($this->cur_page) OR ($this->use_page_numbers && (int) $this->cur_page === 0))
+		if ( ! ctype_digit($this->cur_page) or ($this->use_page_numbers && (int) $this->cur_page === 0))
 		{
 			$this->cur_page = $base_page;
 		}
@@ -668,7 +668,7 @@ class CI_Pagination {
 	 */
 	protected function _parse_attributes($attributes)
 	{
-		isset($attributes['rel']) OR $attributes['rel'] = TRUE;
+		isset($attributes['rel']) or $attributes['rel'] = TRUE;
 		$this->_link_types = ($attributes['rel'])
 			? array('start' => 'start', 'prev' => 'prev', 'next' => 'next')
 			: array();

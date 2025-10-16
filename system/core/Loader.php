@@ -20,10 +20,10 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * FITNESS FOR A PARTICULAR PURPOSE and NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS or COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES or OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT or OTHERWISE, ARISING FROM,
+ * OUT OF or IN CONNECTION WITH THE SOFTWARE or THE USE or OTHER DEALINGS IN
  * THE SOFTWARE.
  *
  * @package	CodeIgniter
@@ -35,7 +35,7 @@
  * @since	Version 1.0.0
  * @filesource
  */
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * Loader Class
@@ -413,9 +413,9 @@ class CI_Loader {
 	{
 		$CI =& get_instance();
 
-		if ( ! is_object($db) OR ! ($db instanceof CI_DB))
+		if ( ! is_object($db) or ! ($db instanceof CI_DB))
 		{
-			class_exists('CI_DB', FALSE) OR $this->database();
+			class_exists('CI_DB', FALSE) or $this->database();
 			$db =& $CI->db;
 		}
 
@@ -444,9 +444,9 @@ class CI_Loader {
 	public function dbforge($db = NULL, $return = FALSE)
 	{
 		$CI =& get_instance();
-		if ( ! is_object($db) OR ! ($db instanceof CI_DB))
+		if ( ! is_object($db) or ! ($db instanceof CI_DB))
 		{
-			class_exists('CI_DB', FALSE) OR $this->database();
+			class_exists('CI_DB', FALSE) or $this->database();
 			$db =& $CI->db;
 		}
 
@@ -591,7 +591,7 @@ class CI_Loader {
 	 */
 	public function helper($helpers = array())
 	{
-		is_array($helpers) OR $helpers = array($helpers);
+		is_array($helpers) or $helpers = array($helpers);
 		foreach ($helpers as &$helper)
 		{
 			$filename = basename($helper);
@@ -940,7 +940,7 @@ class CI_Loader {
 		 * the two types and cache them so that views that are embedded within
 		 * other views can have access to these variables.
 		 */
-		empty($_ci_vars) OR $this->_ci_cached_vars = array_merge($this->_ci_cached_vars, $_ci_vars);
+		empty($_ci_vars) or $this->_ci_cached_vars = array_merge($this->_ci_cached_vars, $_ci_vars);
 		extract($this->_ci_cached_vars);
 
 		/*

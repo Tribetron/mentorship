@@ -20,10 +20,10 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * FITNESS FOR A PARTICULAR PURPOSE and NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS or COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES or OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT or OTHERWISE, ARISING FROM,
+ * OUT OF or IN CONNECTION WITH THE SOFTWARE or THE USE or OTHER DEALINGS IN
  * THE SOFTWARE.
  *
  * @package	CodeIgniter
@@ -35,7 +35,7 @@
  * @since	Version 1.0.0
  * @filesource
  */
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * Image Manipulation class
@@ -588,7 +588,7 @@ class CI_Image_lib {
 		 * We'll also split the destination image name
 		 * so we can insert the thumbnail marker if needed.
 		 */
-		if ($this->create_thumb === FALSE OR $this->thumb_marker === '')
+		if ($this->create_thumb === FALSE or $this->thumb_marker === '')
 		{
 			$this->thumb_marker = '';
 		}
@@ -607,7 +607,7 @@ class CI_Image_lib {
 		 * might not be in correct proportion with the source
 		 * image's width/height. We'll recalculate it here.
 		 */
-		if ($this->maintain_ratio === TRUE && ($this->width !== 0 OR $this->height !== 0))
+		if ($this->maintain_ratio === TRUE && ($this->width !== 0 or $this->height !== 0))
 		{
 			$this->image_reproportion();
 		}
@@ -630,14 +630,14 @@ class CI_Image_lib {
 		// Set the quality
 		$this->quality = trim(str_replace('%', '', $this->quality));
 
-		if ($this->quality === '' OR $this->quality === 0 OR ! ctype_digit($this->quality))
+		if ($this->quality === '' or $this->quality === 0 or ! ctype_digit($this->quality))
 		{
 			$this->quality = 90;
 		}
 
 		// Set the x/y coordinates
-		is_numeric($this->x_axis) OR $this->x_axis = 0;
-		is_numeric($this->y_axis) OR $this->y_axis = 0;
+		is_numeric($this->x_axis) or $this->x_axis = 0;
+		is_numeric($this->y_axis) or $this->y_axis = 0;
 
 		// Watermark-related Stuff...
 		if ($this->wm_overlay_path !== '')
@@ -709,14 +709,14 @@ class CI_Image_lib {
 		// Allowed rotation values
 		$degs = array(90, 180, 270, 'vrt', 'hor');
 
-		if ($this->rotation_angle === '' OR ! in_array($this->rotation_angle, $degs))
+		if ($this->rotation_angle === '' or ! in_array($this->rotation_angle, $degs))
 		{
 			$this->set_error('imglib_rotation_angle_required');
 			return FALSE;
 		}
 
 		// Reassign the width and height
-		if ($this->rotation_angle === 90 OR $this->rotation_angle === 270)
+		if ($this->rotation_angle === 90 or $this->rotation_angle === 270)
 		{
 			$this->width	= $this->orig_height;
 			$this->height	= $this->orig_width;
@@ -728,13 +728,13 @@ class CI_Image_lib {
 		}
 
 		// Choose resizing function
-		if ($this->image_library === 'imagemagick' OR $this->image_library === 'netpbm')
+		if ($this->image_library === 'imagemagick' or $this->image_library === 'netpbm')
 		{
 			$protocol = 'image_process_'.$this->image_library;
 			return $this->$protocol('rotate');
 		}
 
-		return ($this->rotation_angle === 'hor' OR $this->rotation_angle === 'vrt')
+		return ($this->rotation_angle === 'hor' or $this->rotation_angle === 'vrt')
 			? $this->image_mirror_gd()
 			: $this->image_rotate_gd();
 	}
@@ -753,7 +753,7 @@ class CI_Image_lib {
 	{
 		$v2_override = FALSE;
 
-		// If the target width/height match the source, AND if the new file name is not equal to the old file name
+		// If the target width/height match the source, and if the new file name is not equal to the old file name
 		// we'll simply make a copy of the original with the new name... assuming dynamic rendering is off.
 		if ($this->dynamic_output === FALSE && $this->orig_width === $this->width && $this->orig_height === $this->height)
 		{
@@ -876,7 +876,7 @@ class CI_Image_lib {
 		}
 		elseif ($action === 'rotate')
 		{
-			$cmd .= ($this->rotation_angle === 'hor' OR $this->rotation_angle === 'vrt')
+			$cmd .= ($this->rotation_angle === 'hor' or $this->rotation_angle === 'vrt')
 					? ' -flop'
 					: ' -rotate '.$this->rotation_angle;
 		}
@@ -1585,9 +1585,9 @@ class CI_Image_lib {
 	 */
 	public function image_reproportion()
 	{
-		if (($this->width === 0 && $this->height === 0) OR $this->orig_width === 0 OR $this->orig_height === 0
-			OR ( ! ctype_digit((string) $this->width) && ! ctype_digit((string) $this->height))
-			OR ! ctype_digit((string) $this->orig_width) OR ! ctype_digit((string) $this->orig_height))
+		if (($this->width === 0 && $this->height === 0) or $this->orig_width === 0 or $this->orig_height === 0
+			or ( ! ctype_digit((string) $this->width) && ! ctype_digit((string) $this->height))
+			or ! ctype_digit((string) $this->orig_width) or ! ctype_digit((string) $this->orig_height))
 		{
 			return;
 		}
@@ -1609,7 +1609,7 @@ class CI_Image_lib {
 			}
 		}
 		elseif (($this->master_dim === 'width' && $this->width === 0)
-			OR ($this->master_dim === 'height' && $this->height === 0))
+			or ($this->master_dim === 'height' && $this->height === 0))
 		{
 			return;
 		}
@@ -1717,7 +1717,7 @@ class CI_Image_lib {
 			}
 		}
 
-		if ($vals['width'] === 0 OR $vals['height'] === 0)
+		if ($vals['width'] === 0 or $vals['height'] === 0)
 		{
 			return $vals;
 		}

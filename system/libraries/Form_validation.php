@@ -20,10 +20,10 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * FITNESS FOR A PARTICULAR PURPOSE and NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS or COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES or OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT or OTHERWISE, ARISING FROM,
+ * OUT OF or IN CONNECTION WITH THE SOFTWARE or THE USE or OTHER DEALINGS IN
  * THE SOFTWARE.
  *
  * @package	CodeIgniter
@@ -35,7 +35,7 @@
  * @since	Version 1.0.0
  * @filesource
  */
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * Form Validation Class
@@ -199,7 +199,7 @@ class CI_Form_validation {
 		}
 
 		// No fields or no rules? Nothing to do...
-		if ( ! is_string($field) OR $field === '' OR empty($rules))
+		if ( ! is_string($field) or $field === '' or empty($rules))
 		{
 			return $this;
 		}
@@ -433,7 +433,7 @@ class CI_Form_validation {
 			{
 				// Is there a validation rule for the particular URI being accessed?
 				$group = trim($this->CI->uri->ruri_string(), '/');
-				isset($this->_config_rules[$group]) OR $group = $this->CI->router->class.'/'.$this->CI->router->method;
+				isset($this->_config_rules[$group]) or $group = $this->CI->router->class.'/'.$this->CI->router->method;
 			}
 
 			$this->set_rules(isset($this->_config_rules[$group]) ? $this->_config_rules[$group] : $this->_config_rules);
@@ -519,7 +519,7 @@ class CI_Form_validation {
 				array_unshift($new_rules, 'required');
 			}
 			// 'isset' is a kind of a weird alias for 'required' ...
-			elseif ($rule === 'isset' && (empty($new_rules) OR $new_rules[0] !== 'required'))
+			elseif ($rule === 'isset' && (empty($new_rules) or $new_rules[0] !== 'required'))
 			{
 				array_unshift($new_rules, 'isset');
 			}
@@ -698,7 +698,7 @@ class CI_Form_validation {
 
 			// Ignore empty, non-required inputs with a few exceptions ...
 			if (
-				($postdata === NULL OR $postdata === '')
+				($postdata === NULL or $postdata === '')
 				&& $callback === FALSE
 				&& $callable === FALSE
 				&& ! in_array($rule, array('required', 'isset', 'matches'), TRUE)
@@ -708,7 +708,7 @@ class CI_Form_validation {
 			}
 
 			// Call the function that corresponds to the rule
-			if ($callback OR $callable !== FALSE)
+			if ($callback or $callable !== FALSE)
 			{
 				if ($callback)
 				{
@@ -974,7 +974,7 @@ class CI_Form_validation {
 
 			return '';
 		}
-		elseif (($field === '' OR $value === '') OR ($field !== $value))
+		elseif (($field === '' or $value === '') or ($field !== $value))
 		{
 			return '';
 		}
@@ -1017,7 +1017,7 @@ class CI_Form_validation {
 
 			return '';
 		}
-		elseif (($field === '' OR $value === '') OR ($field !== $value))
+		elseif (($field === '' or $value === '') or ($field !== $value))
 		{
 			return '';
 		}
@@ -1509,7 +1509,7 @@ class CI_Form_validation {
 	 */
 	public function prep_for_form($data)
 	{
-		if ($this->_safe_form_data === FALSE OR empty($data))
+		if ($this->_safe_form_data === FALSE or empty($data))
 		{
 			return $data;
 		}
@@ -1537,7 +1537,7 @@ class CI_Form_validation {
 	 */
 	public function prep_url($str = '')
 	{
-		if ($str === 'http://' OR $str === '')
+		if ($str === 'http://' or $str === '')
 		{
 			return '';
 		}

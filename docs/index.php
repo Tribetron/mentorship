@@ -660,7 +660,7 @@
       <p>You will see a <b>PWA Install button</b> on your screen bottom right, click this button you will be prompted to confirm the installation <span class="text-danger"> (This install button is not work on ios device)</span></p> <br>
       <img width="20%" class="img-fluid border-1 shadow rounded" src="assets/images/install-pwa.png" alt=""><br><br>
 
-      <b>OR </b><br><br>
+      <b>or </b><br><br>
 
       <p>
         Step 1: Open Google Chrome and navigate to the website hosting the PWA.<br>

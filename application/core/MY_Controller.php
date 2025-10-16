@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 class MY_Controller extends CI_Controller
 {
@@ -52,7 +52,7 @@ class Home_Controller extends MY_Controller
 
         if (get_lang() == '') {
             $this->lang->load('website', $this->settings->lang_slug);
-        }else{
+        } else {
             $this->lang->load('website', get_lang());
         }
         $this->load->vars($global_data);

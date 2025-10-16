@@ -20,10 +20,10 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * FITNESS FOR A PARTICULAR PURPOSE and NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS or COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES or OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT or OTHERWISE, ARISING FROM,
+ * OUT OF or IN CONNECTION WITH THE SOFTWARE or THE USE or OTHER DEALINGS IN
  * THE SOFTWARE.
  *
  * @package	CodeIgniter
@@ -35,7 +35,7 @@
  * @since	Version 1.0.0
  * @filesource
  */
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * Hooks Class
@@ -109,7 +109,7 @@ class CI_Hooks {
 		}
 
 		// If there are no hooks, we're done.
-		if ( ! isset($hook) OR ! is_array($hook))
+		if ( ! isset($hook) or ! is_array($hook))
 		{
 			return;
 		}
@@ -132,7 +132,7 @@ class CI_Hooks {
 	 */
 	public function call_hook($which = '')
 	{
-		if ( ! $this->enabled OR ! isset($this->hooks[$which]))
+		if ( ! $this->enabled or ! isset($this->hooks[$which]))
 		{
 			return FALSE;
 		}
@@ -235,9 +235,9 @@ class CI_Hooks {
 			}
 			else
 			{
-				class_exists($class, FALSE) OR require_once($filepath);
+				class_exists($class, FALSE) or require_once($filepath);
 
-				if ( ! class_exists($class, FALSE) OR ! method_exists($class, $function))
+				if ( ! class_exists($class, FALSE) or ! method_exists($class, $function))
 				{
 					return $this->_in_progress = FALSE;
 				}
@@ -249,7 +249,7 @@ class CI_Hooks {
 		}
 		else
 		{
-			function_exists($function) OR require_once($filepath);
+			function_exists($function) or require_once($filepath);
 
 			if ( ! function_exists($function))
 			{
